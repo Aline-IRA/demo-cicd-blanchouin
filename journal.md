@@ -19,5 +19,4 @@ Donc la couleur sera rouge et il n'y aura ps d'artéfact.
 Message d'alerte:
 build (25)
 No files were found with the provided path: dossier-nan/*.jar. No artifacts will be uploaded.
-
 Ceci est un test de fin de TP
