@@ -15,3 +15,7 @@ Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:com
 
 Je pense que ça pas va marcher mais comme il ne trouvera pas, il passera a autre chose avec une erreur car comportement anormal. 
 Donc la couleur sera rouge et il n'y aura ps d'artéfact. 
+
+Message d'alerte:
+build (25)
+No files were found with the provided path: dossier-nan/*.jar. No artifacts will be uploaded.
