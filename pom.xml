@@ -99,6 +99,7 @@
         </configuration>
         <executions>
           <execution>
+          <!-- test cache -->
             <id>spotless-check</id>
             <phase>validate</phase>
             <goals>
