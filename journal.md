@@ -55,4 +55,4 @@ Diagnostic:
 [ERROR] High: Comparison of String parameter using == or != in org.sebsy.cicd.Version.sameVersion(String, String) [org.sebsy.cicd.Version] At Version.java:[line 66] ES_COMPARING_PARAMETER_STRING_WITH_EQ
 La règle reproche au code d'utiliser une comparaison 'risqué'. 
 
-
+coucou
