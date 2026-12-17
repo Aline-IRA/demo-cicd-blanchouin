@@ -39,4 +39,53 @@ class VersionTest {
   void parse_rejects_garbage() {
     assertThrows(IllegalArgumentException.class, () -> Version.parse("1.4"));
   }
+
+  @Test
+  @DisplayName("a major release resets minor and patch")
+  void next_major_resets_minor_and_patch() {
+    Version next = Version.parse("1.4.2").nextMajor();
+
+    assertEquals("9.9.9", next.toString());
+}
+
+  @Test
+  @DisplayName("verifie que major, minor et patch sont à 0")
+  void verify_zero_major_minor_and_patch() {
+    // Arrange
+    String raw = "0.0.0";
+
+    //Act
+    Version version = Version.parse(raw);
+
+    //Assert
+      assertEquals(0, version.major());
+      assertEquals(0, version.minor());
+      assertEquals(0, version.patch());
+  }
+
+  @Test
+  @DisplayName("comparaison version specifique")
+  void compare_versionning() {
+    //Arrange
+    String raw = "2.0.0";
+    String raw_bis = "1.99.99";
+    Version version = Version.parse(raw);
+    Version version_bis = Version.parse(raw_bis);
+    //Act
+    int compare = version.compareTo(version_bis);
+    //Assert
+    assertTrue(compare > 0);
+  }
+
+  @Test
+  @DisplayName("a feature resets the patch")
+  void next_patch_increment_only_patch() {
+    //Arrange
+    Version version = Version.parse("1.4.2");
+    //Act 
+    Version next = version.nextPatch();
+    //Assert
+    assertEquals("1.4.3", next.toString());
+  }
+
 }

@@ -8,13 +8,22 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
-    name: build (${{ matrix.java }})
-    runs-on: ubuntu-latest
+    name: build (${{ matrix.os }}, Java ${{ matrix.java }})
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+      checks: write      # dorny/test-reporter publie son rapport comme un check
+      issues: write
     strategy:
       fail-fast: false
       matrix:
+        os: [ubuntu-latest, windows-latest]
         java: ['21', '25']
     steps:
       - name: Checkout du code
@@ -37,3 +46,20 @@ jobs:
           name: demo-cicd-jar
           path: target/demo-cicd-*.jar
           #if-no-files-found: error
+
+      - name: Publish test report
+        uses: dorny/test-reporter@d1b5dff021aa968b288b02285a8bf47471c5928a  # v3.2.0
+        if: always()
+        with:
+          name: Tests (JDK ${{ matrix.java }})
+          path: target/surefire-reports/*.xml
+          reporter: java-junit
+
+      - name: Open issue on main failure
+        if: failure() && github.ref == 'refs/heads/main' && matrix.java == '25'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create \
+            --title "CI failed on main (run #${{ github.run_number }})" \
+            --body "Le workflow CI a échoué sur main : ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
