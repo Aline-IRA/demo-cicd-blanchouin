@@ -55,5 +55,39 @@ Diagnostic:
 [ERROR] High: Comparison of String parameter using == or != in org.sebsy.cicd.Version.sameVersion(String, String) [org.sebsy.cicd.Version] At Version.java:[line 66] ES_COMPARING_PARAMETER_STRING_WITH_EQ
 La règle reproche au code d'utiliser une comparaison 'risqué'. 
 
-coucou
-test
+Conclusion:
+Log: [WARNING] Rule violated for class org.sebsy.cicd.Version: instructions covered ratio is 0.72, but expected minimum is 0.80
+Text zone de fusion:
+Merging is blocked due to pending merge requirements
+
+## Bonus
+« Qu'est-ce que jacoco:check devrait connaître pour faire la même mesure ?»
+- jacoco:check ne regarde que l'état actuel du bytecode et du rapport de couverture : il ignore l'historique Git.
+- Pour mesurer uniquement le code nouveau, il devrait connaître le diff Git (la branche/commit de référence, comme main, et les lignes exactement ajoutées ou modifiées depuis cette base), afin de croiser ces lignes avec celles couvertes dans son rapport.
+
+## TP09
+### Etape 4
+=> [build 1/6] FROM docker.io/library/maven:3.9-eclipse-temurin-25@  0.0s
+ => CACHED [build 2/6] WORKDIR /app                                   0.0s
+ => CACHED [build 3/6] COPY pom.xml .                                 0.0s
+ => CACHED [build 4/6] RUN mvn -B dependency:go-offline               0.0s
+ => CACHED [build 5/6] COPY src ./src                                 0.0s
+ => CACHED [build 6/6] RUN mvn -B clean package -DskipTests           0.0s
+
+ Prediction: Dans ce cas, ce ne sera pas Cached mais autre chose car on aura modifier le fichier ? 
+
+  => [build 1/6] FROM docker.io/library/maven:3.9-eclipse-temurin-25@  0.1s
+ => => resolve docker.io/library/maven:3.9-eclipse-temurin-25@sha256  0.1s
+ => [internal] load build context                                     0.0s
+ => => transferring context: 7.83kB                                   0.0s
+ => [stage-1 1/3] FROM docker.io/library/eclipse-temurin:25-jre-nobl  0.1s
+ => => resolve docker.io/library/eclipse-temurin:25-jre-noble@sha256  0.1s
+ => CACHED [build 2/6] WORKDIR /app                                   0.0s
+ => [build 3/6] COPY pom.xml .                                        0.1s
+ => [build 4/6] RUN mvn -B dependency:go-offline                     62.0s
+ => [build 5/6] COPY src ./src                                        0.1s
+ => [build 6/6] RUN mvn -B clean package -DskipTests                  8.1s
+ => CACHED [stage-1 2/3] WORKDIR /app                                 0.0s
+
+
+Je pense qu'il y aura des couches CACHED en touchant à App.java
