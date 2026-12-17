@@ -56,3 +56,4 @@ Diagnostic:
 La règle reproche au code d'utiliser une comparaison 'risqué'. 
 
 coucou
+test
