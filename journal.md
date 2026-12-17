@@ -55,5 +55,12 @@ Diagnostic:
 [ERROR] High: Comparison of String parameter using == or != in org.sebsy.cicd.Version.sameVersion(String, String) [org.sebsy.cicd.Version] At Version.java:[line 66] ES_COMPARING_PARAMETER_STRING_WITH_EQ
 La règle reproche au code d'utiliser une comparaison 'risqué'. 
 
-coucou
-test
+Conclusion:
+Log: [WARNING] Rule violated for class org.sebsy.cicd.Version: instructions covered ratio is 0.72, but expected minimum is 0.80
+Text zone de fusion:
+Merging is blocked due to pending merge requirements
+
+## Bonus
+« Qu'est-ce que jacoco:check devrait connaître pour faire la même mesure ?»
+- jacoco:check ne regarde que l'état actuel du bytecode et du rapport de couverture : il ignore l'historique Git.
+- Pour mesurer uniquement le code nouveau, il devrait connaître le diff Git (la branche/commit de référence, comme main, et les lignes exactement ajoutées ou modifiées depuis cette base), afin de croiser ces lignes avec celles couvertes dans son rapport.
