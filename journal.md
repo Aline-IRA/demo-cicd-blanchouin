@@ -55,5 +55,7 @@ Diagnostic:
 [ERROR] High: Comparison of String parameter using == or != in org.sebsy.cicd.Version.sameVersion(String, String) [org.sebsy.cicd.Version] At Version.java:[line 66] ES_COMPARING_PARAMETER_STRING_WITH_EQ
 La règle reproche au code d'utiliser une comparaison 'risqué'. 
 
-coucou
-test
+Conclusion:
+Log: [WARNING] Rule violated for class org.sebsy.cicd.Version: instructions covered ratio is 0.72, but expected minimum is 0.80
+Text zone de fusion:
+Merging is blocked due to pending merge requirements
