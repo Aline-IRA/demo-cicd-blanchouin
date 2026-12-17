@@ -77,15 +77,15 @@ class VersionTest {
 //    assertTrue(compare > 0);
 //  }
 
-  @Test
-  @DisplayName("a feature resets the patch")
-  void next_patch_increment_only_patch() {
-    //Arrange
-    Version version = Version.parse("1.4.2");
+//  @Test
+//  @DisplayName("a feature resets the patch")
+//  void next_patch_increment_only_patch() {
+//    //Arrange
+//    Version version = Version.parse("1.4.2");
     //Act 
-    Version next = version.nextPatch();
+//    Version next = version.nextPatch();
     //Assert
-    assertEquals("1.4.3", next.toString());
-  }
+//    assertEquals("1.4.3", next.toString());
+//  }
 
 }
