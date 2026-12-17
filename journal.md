@@ -24,3 +24,33 @@ Ceci est un test de fin de TP
 Ce qui casse en premier:
 
 la publication de l'artefact va échouer (à cause d'un conflit de nom d'artifact )
+
+## TP 8
+### Etape 1 - Lire les tests existants
+Cette fonction parse_reads_the_three_numbers :
+- Arrange/Act : Version version = Version.parse("1.4.2");
+- Assert : les trois assertEquals vérifient major(), minor() et patch()
+
+Cette fonction next_minor_resets_the_patch :
+- Arrange : Version.parse("1.4.2")
+- Act : .nextMinor()
+- Assert : assertEquals("1.5.0", next.toString());
+
+Cette fonction compare_is_numeric :
+- Arrange : les deux versions "1.10.0" et "1.9.0"
+- Act : .compareTo(...)
+- Assert : assertTrue(... > 0)
+
+Cette fonction parse_rejects_garbage :
+- Arrange / Act / Assert regroupés : assertThrows exécute Version.parse("1.4") et vérifie qu'une IllegalArgumentException est levée.
+
+### Etape 3 - Le seuil de couverture
+Prédiction: Le build passera mais il n'appelera pas les deux tests que l'on viens d'écrire. verify_zero_major_minor_and_patch, compare_versionning
+Résultat: [WARNING] Rule violated for class org.sebsy.cicd.Version: instructions covered ratio is 0.75, but expected minimum is 0.80 
+Comme on n'appel pas tout les tests, le taux de couverture est insatisfansant, donc rien ne passe car notre condition des 80% de couverture n'est pas respecter. 
+
+en effet la fonction nextPatch() n'est pas couvert. 
+
+Diagnostic: 
+[ERROR] High: Comparison of String parameter using == or != in org.sebsy.cicd.Version.sameVersion(String, String) [org.sebsy.cicd.Version] At Version.java:[line 66] ES_COMPARING_PARAMETER_STRING_WITH_EQ
+La règle reproche au code d'utiliser une comparaison 'risqué'. 
