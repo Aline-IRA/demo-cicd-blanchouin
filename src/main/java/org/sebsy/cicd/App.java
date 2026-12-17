@@ -58,6 +58,7 @@ public final class App {
         return fromManifest != null ? fromManifest : "dev";
     }
 
+    /** A Comment test */
     private static void respond(HttpExchange exchange, int status, String body) throws IOException {
         byte[] payload = body.getBytes(StandardCharsets.UTF_8);
         exchange.getResponseHeaders().add("Content-Type", "application/json; charset=utf-8");

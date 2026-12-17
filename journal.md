@@ -88,3 +88,6 @@ Merging is blocked due to pending merge requirements
  => [build 5/6] COPY src ./src                                        0.1s
  => [build 6/6] RUN mvn -B clean package -DskipTests                  8.1s
  => CACHED [stage-1 2/3] WORKDIR /app                                 0.0s
+
+
+Je pense qu'il y aura des couches CACHED en touchant à App.java
